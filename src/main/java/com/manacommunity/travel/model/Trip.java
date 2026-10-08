@@ -115,6 +115,9 @@ public class Trip {
 
     private String coverImageUrl;
     private String visibility;   // ALL, TOWER, FLAT_TYPE, etc.
+    private String emergencyContactName;
+    private String emergencyContactPhone;
+    private String emergencyNotes;
 
     @OneToMany(mappedBy = "trip", cascade = CascadeType.ALL, orphanRemoval = true)
     @Builder.Default

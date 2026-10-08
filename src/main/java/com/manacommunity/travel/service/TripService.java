@@ -58,6 +58,9 @@ public class TripService {
                 .refundPolicyUnder3Days(req.getRefundPolicyUnder3Days() != null ? req.getRefundPolicyUnder3Days() : 0)
                 .coverImageUrl(req.getCoverImageUrl())
                 .visibility(req.getVisibility())
+                .emergencyContactName(req.getEmergencyContactName())
+                .emergencyContactPhone(req.getEmergencyContactPhone())
+                .emergencyNotes(req.getEmergencyNotes())
                 .status(TripStatus.DRAFT)
                 .build();
 
@@ -370,6 +373,9 @@ public class TripService {
         if (req.getInfantFree() != null) trip.setInfantFree(req.getInfantFree());
         if (req.getCoverImageUrl() != null) trip.setCoverImageUrl(req.getCoverImageUrl());
         if (req.getVisibility() != null) trip.setVisibility(req.getVisibility());
+        if (req.getEmergencyContactName() != null) trip.setEmergencyContactName(req.getEmergencyContactName());
+        if (req.getEmergencyContactPhone() != null) trip.setEmergencyContactPhone(req.getEmergencyContactPhone());
+        if (req.getEmergencyNotes() != null) trip.setEmergencyNotes(req.getEmergencyNotes());
 
         return mapToResponse(tripRepository.save(trip));
     }
@@ -449,6 +455,9 @@ public class TripService {
                 .status(trip.getStatus())
                 .coverImageUrl(trip.getCoverImageUrl())
                 .visibility(trip.getVisibility())
+                .emergencyContactName(trip.getEmergencyContactName())
+                .emergencyContactPhone(trip.getEmergencyContactPhone())
+                .emergencyNotes(trip.getEmergencyNotes())
                 .itinerary(trip.getItinerary().stream().map(i -> {
                     ItineraryItemDto d = new ItineraryItemDto();
                     d.setTime(i.getTime());

@@ -47,6 +47,9 @@ public class TripResponse {
     private TripStatus status;
     private String coverImageUrl;
     private String visibility;
+    private String emergencyContactName;
+    private String emergencyContactPhone;
+    private String emergencyNotes;
     private List<ItineraryItemDto> itinerary;
     private List<TransportDto> transports;
     private List<CostBreakdownDto> costBreakdowns;

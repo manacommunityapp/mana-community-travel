@@ -34,4 +34,7 @@ public class CreateTripRequest {
     private List<ItineraryItemDto> itinerary;
     private String coverImageUrl;
     private String visibility;
+    private String emergencyContactName;
+    private String emergencyContactPhone;
+    private String emergencyNotes;
 }
