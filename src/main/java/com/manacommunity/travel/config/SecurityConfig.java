@@ -32,10 +32,14 @@ import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
 import java.util.Arrays;
 import java.util.List;
 
+import com.manacommunity.common.util.SecurityErrorWriter;
+import org.springframework.context.annotation.Import;
+
 @Configuration
 @EnableWebSecurity
 @EnableMethodSecurity(prePostEnabled = true)
 @RequiredArgsConstructor
+@Import(SecurityErrorWriter.class)
 public class SecurityConfig {
 
     private final AppUserRepository userRepository;
@@ -43,7 +47,7 @@ public class SecurityConfig {
     private final RestAuthenticationEntryPoint restAuthenticationEntryPoint;
     private final RestAccessDeniedHandler restAccessDeniedHandler;
 
-    @Value("${app.cors.allowed-origins}")
+    @Value("${app.cors.allowed-origins:*}")
     private List<String> allowedOrigins;
 
     @Bean

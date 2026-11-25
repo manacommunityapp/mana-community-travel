@@ -7,19 +7,18 @@ import org.springframework.context.annotation.ComponentScan;
 import org.springframework.data.jpa.repository.config.EnableJpaRepositories;
 import org.springframework.scheduling.annotation.EnableScheduling;
 
-@SpringBootApplication
-@EnableScheduling
-@ComponentScan(basePackages = {
+@SpringBootApplication(scanBasePackages = {
     "com.manacommunity.travel",
-    "com.manacommunity.common"
+    "com.manacommunity.common.security"
 })
+@EnableScheduling
 @EntityScan(basePackages = {
-    "com.manacommunity.travel.model",
+    "com.manacommunity.travel",
     "com.manacommunity.common.model",
     "com.manacommunity.common.user.model"
 })
 @EnableJpaRepositories(basePackages = {
-    "com.manacommunity.travel.repository",
+    "com.manacommunity.travel",
     "com.manacommunity.common.repository",
     "com.manacommunity.common.user.repository"
 })
